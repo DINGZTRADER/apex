@@ -1,0 +1,31 @@
+{
+  "university_info": {
+    "name": "Apex International University",
+    "short_name": "AIU",
+    "tagline": "An Outstanding University",
+    "contact": {
+      "phone": "+256 774 855 444",
+      "email": "info@apexinternationaluniversity.ac.ug"
+    }
+  },
+  "branding": {
+    "colors": {
+      "primary": "#003366",
+      "secondary": "#4A5568",
+      "background": "#FFFFFF"
+    },
+    "fonts": ["Inter", "Poppins", "Roboto"]
+  },
+  "academic_logic": {
+    "ai_content_limit": 10.0,
+    "turnitin_similarity_limit": 20.0,
+    "admission_min_marks_general": 50.0,
+    "admission_min_marks_reserved": 45.0
+  },
+  "unibridge_features": [
+    "Announcements Engine",
+    "Academic Calendar",
+    "Timetable Hub",
+    "Document Repository"
+  ]
+}
