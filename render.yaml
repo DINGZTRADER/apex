@@ -36,7 +36,4 @@ services:
     startCommand: npm run preview
     envVars:
       - key: VITE_API_URL
-        fromService:
-          type: web
-          name: apex-backend
-          property: url
+        value: https://apex-backend.onrender.com
