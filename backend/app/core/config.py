@@ -34,7 +34,7 @@ class Settings(BaseSettings):
     odoo_db: str = "apex"
     
     # CORS
-    cors_origins: List[str] = ["http://localhost:3000", "http://localhost:8080"]
+    cors_origins: List[str] = ["*"]
     
     # Default tenant
     default_tenant_code: str = "default"
