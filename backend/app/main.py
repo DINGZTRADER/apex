@@ -18,6 +18,12 @@ from app.core.redis import redis_manager
 async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
     """Application lifecycle manager."""
     # Startup
+    try:
+        from app.core.init_db import init_db
+        await init_db()
+    except Exception as e:
+        print(f"DB Init failed: {e}")
+
     if settings.redis_url:
         await redis_manager.connect()
     yield
