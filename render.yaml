@@ -36,4 +36,4 @@ services:
     startCommand: npx serve -s dist -l $PORT
     envVars:
       - key: VITE_API_URL
-        value: https://apex-backend.onrender.com
+        value: https://apex-backend-l1cq.onrender.com
