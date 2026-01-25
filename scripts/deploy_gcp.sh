@@ -12,6 +12,14 @@ FRONTEND_SERVICE="apex-frontend"
 
 echo "🚀 Starting Deployment to Google Cloud Project: $PROJECT_ID"
 
+# Check for gcloud CLI
+if ! command -v gcloud &> /dev/null; then
+    echo "❌ Error: 'gcloud' command not found."
+    echo "💡 Recommendation: Run this script in Google Cloud Shell (https://shell.cloud.google.com) where gcloud is pre-installed."
+    echo "   Or install the Google Cloud SDK locally: https://cloud.google.com/sdk/docs/install"
+    exit 1
+fi
+
 # 1. Enable APIs
 echo "📦 Enabling necessary APIs..."
 gcloud services enable run.googleapis.com sqladmin.googleapis.com artifactregistry.googleapis.com redis.googleapis.com compute.googleapis.com
