@@ -4,7 +4,15 @@
 import axios, { AxiosError, InternalAxiosRequestConfig } from 'axios';
 import { useAuthStore } from '@/stores/auth';
 
-const API_URL = import.meta.env.VITE_API_URL || '/api/v1';
+const getApiUrl = () => {
+    const url = import.meta.env.VITE_API_URL || '/api/v1';
+    if (url.startsWith('http') && !url.endsWith('/api/v1')) {
+        return `${url.replace(/\/$/, '')}/api/v1`;
+    }
+    return url;
+};
+
+const API_URL = getApiUrl();
 
 export const apiClient = axios.create({
     baseURL: API_URL,
