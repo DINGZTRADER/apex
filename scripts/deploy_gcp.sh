@@ -27,7 +27,7 @@ fi
 # 3. Create Cloud SQL Instance (Postgres)
 if ! gcloud sql instances describe $DB_INSTANCE_NAME > /dev/null 2>&1; then
     echo "🗄️ Creating Cloud SQL Instance (this may take a few minutes)..."
-    gcloud sql instances create $DB_INSTANCE_NAME --database-version=POSTGRES_15 --cpu=1 --memory=4096MiB --region=$REGION --root-password="DB_PASSWORD_PleaseChange!"
+    gcloud sql instances create $DB_INSTANCE_NAME --database-version=POSTGRES_15 --cpu=1 --memory=4096MiB --region=$REGION --root-password="postgres123"
     gcloud sql databases create $DB_NAME --instance=$DB_INSTANCE_NAME
 else
     echo "✅ Cloud SQL Instance exists."
@@ -47,7 +47,7 @@ gcloud run deploy $BACKEND_SERVICE \
     --region $REGION \
     --allow-unauthenticated \
     --add-cloudsql-instances $DB_CONNECTION_NAME \
-    --set-env-vars "DATABASE_URL=postgresql://postgres:DB_PASSWORD_PleaseChange!@localhost/apex?host=/cloudsql/$DB_CONNECTION_NAME" \
+    --set-env-vars "DATABASE_URL=postgresql://postgres:postgres123@localhost/apex?host=/cloudsql/$DB_CONNECTION_NAME" \
     --set-env-vars "SECRET_KEY=$(openssl rand -base64 32)" \
     --set-env-vars "DEBUG=False"
 
