@@ -26,13 +26,14 @@ services:
         value: 2
 
   # Frontend Static Site
-  - type: static
+  - type: web
     name: apex-frontend
     plan: free
     region: frankfurt
+    runtime: node
     rootDir: frontend
     buildCommand: npm install && npm run build
-    publishDir: dist
+    startCommand: npx serve -s dist -l 10000
     envVars:
       - key: VITE_API_URL
         value: https://apex-backend.onrender.com
