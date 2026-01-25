@@ -3,11 +3,27 @@
  */
 import { useAuthStore } from '@/stores/auth';
 
-// ... (imports)
+import { useState, useEffect } from 'react';
+import { Plus, Search, Filter, Download } from 'lucide-react';
+import { api } from '@/api/client';
 
-// ... (interface Invoice)
+interface Invoice {
+    id: string;
+    invoice_number: string;
+    student_name: string;
+    issued_date: string;
+    due_date: string;
+    total: number;
+    balance_due: number;
+    status: string;
+}
 
-// ... (statusColors)
+const statusColors: Record<string, string> = {
+    paid: 'badge-success',
+    pending: 'badge-warning',
+    overdue: 'badge-danger',
+    cancelled: 'badge-gray',
+};
 
 export default function InvoicesPage() {
     const [invoices, setInvoices] = useState<Invoice[]>([]);

@@ -3,7 +3,10 @@
  */
 import { useAuthStore } from '@/stores/auth';
 
-// ... (imports)
+import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import { FileText, CreditCard, CheckCircle, AlertCircle } from 'lucide-react';
+import { api } from '@/api/client';
 
 export default function PortalDashboard() {
     const [balance, setBalance] = useState({ total_fees: 0, total_paid: 0, balance_due: 0 });
