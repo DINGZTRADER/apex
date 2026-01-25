@@ -1,12 +1,11 @@
-services:
-  # Database (Postgres)
-  - type: psql
-    name: apex-db
+databases:
+  - name: apex-db
     plan: free
     region: frankfurt
     databaseName: apex
     user: apex_user
 
+services:
   # Backend Service
   - type: web
     name: apex-backend
