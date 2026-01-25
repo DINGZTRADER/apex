@@ -1,0 +1,43 @@
+services:
+  # Database (Postgres)
+  - type: psql
+    name: apex-db
+    plan: free
+    region: frankfurt
+    databaseName: apex
+    user: apex_user
+
+  # Backend Service
+  - type: web
+    name: apex-backend
+    plan: free
+    region: frankfurt
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port 10000
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: apex-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: WEB_CONCURRENCY
+        value: 2
+
+  # Frontend Static Site
+  - type: web
+    name: apex-frontend
+    plan: free
+    region: frankfurt
+    runtime: node
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    startCommand: npm run preview
+    envVars:
+      - key: VITE_API_URL
+        fromService:
+          type: web
+          name: apex-backend
+          property: url
