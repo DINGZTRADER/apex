@@ -10,6 +10,7 @@ export default defineConfig({
         },
     },
     server: {
+        allowedHosts: true,
         port: 3000,
         host: true,
         proxy: {
