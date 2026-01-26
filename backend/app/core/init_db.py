@@ -5,11 +5,12 @@ Authenticates, creates tables, and seeds initial data.
 import asyncio
 import logging
 
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.database import async_session_factory, engine, Base
+from app.core.database import async_session, engine, Base
 from app.models import feature, tenant, user  # Import all models to ensure they are registered
-from app.core.security import get_password_hash
+from app.core.security import hash_password
 
 logger = logging.getLogger(__name__)
 
@@ -20,12 +21,12 @@ async def init_db() -> None:
         # Create all tables
         await conn.run_sync(Base.metadata.create_all)
 
-    async with async_session_factory() as session:
+    async with async_session() as session:
         # Check if default tenant exists
-        query = await session.execute(
-            tenant.Tenant.__table__.select().where(tenant.Tenant.code == "default")
+        result = await session.execute(
+            select(tenant.Tenant).where(tenant.Tenant.code == "default")
         )
-        existing_tenant = query.first()
+        existing_tenant = result.scalar_one_or_none()
 
         if not existing_tenant:
             logger.info("Seeding initial data...")
@@ -43,12 +44,11 @@ async def init_db() -> None:
             # Create Admin User
             admin_user = user.User(
                 email="admin@apex.edu",
-                hashed_password=get_password_hash("admin"),
+                hashed_password=hash_password("admin"),
                 name="System Administrator",
                 role="admin",
                 tenant_id=default_tenant.id,
                 is_active=True,
-                is_verified=True
             )
             session.add(admin_user)
             

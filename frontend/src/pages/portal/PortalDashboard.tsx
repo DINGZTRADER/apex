@@ -5,7 +5,7 @@ import { useAuthStore } from '@/stores/auth';
 
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { FileText, CreditCard, CheckCircle, AlertCircle } from 'lucide-react';
+import { FileText, CreditCard, CheckCircle, AlertCircle, UploadCloud } from 'lucide-react';
 import { api } from '@/api/client';
 
 export default function PortalDashboard() {
@@ -97,6 +97,16 @@ export default function PortalDashboard() {
                     <div>
                         <h3 className="font-medium text-gray-900">Academic Status</h3>
                         <p className="text-sm text-gray-500">View enrollment details</p>
+                    </div>
+                </Link>
+
+                <Link to="/portal/documents" className="card p-4 hover:shadow-md transition-shadow flex items-center gap-4">
+                    <div className="p-3 bg-orange-100 rounded-lg">
+                        <UploadCloud className="w-6 h-6 text-orange-600" />
+                    </div>
+                    <div>
+                        <h3 className="font-medium text-gray-900">Upload Documents</h3>
+                        <p className="text-sm text-gray-500">Submit required files</p>
                     </div>
                 </Link>
             </div>

@@ -18,6 +18,7 @@ import StudentsPage from '@/pages/students/StudentsPage';
 // Portal Pages
 import PortalDashboard from '@/pages/portal/PortalDashboard';
 import PortalInvoices from '@/pages/portal/PortalInvoices';
+import DocumentsPage from '@/pages/portal/DocumentsPage';
 
 // Admin Pages
 import TenantSettings from '@/pages/admin/TenantSettings';
@@ -124,6 +125,7 @@ function App() {
             >
                 <Route path="/portal" element={<PortalDashboard />} />
                 <Route path="/portal/invoices" element={<PortalInvoices />} />
+                <Route path="/portal/documents" element={<DocumentsPage />} />
             </Route>
 
             {/* Redirects */}

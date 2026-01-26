@@ -19,14 +19,10 @@ router = APIRouter()
 
 class StudentBase(BaseModel):
     """Base student schema."""
-    first_name: str
-    last_name: str
-    email: EmailStr
-    phone: Optional[str] = None
-    date_of_birth: Optional[date] = None
-    enrollment_date: Optional[date] = None
-    program: Optional[str] = None
-    class_level: Optional[str] = None
+    full_name: Optional[str] = None
+    dob: Optional[date] = None
+    enrolled_program: Optional[int] = None
+    intake_period: Optional[str] = None
 
 
 class StudentCreate(StudentBase):
@@ -38,9 +34,8 @@ class StudentCreate(StudentBase):
 
 class StudentResponse(StudentBase):
     """Student response."""
-    id: UUID
-    student_id: str  # Human-readable ID like STU-2024-0001
-    status: str  # active, inactive, graduated, withdrawn
+    student_id: int
+    student_number: Optional[str] = None
 
     class Config:
         from_attributes = True
