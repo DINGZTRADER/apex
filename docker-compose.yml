@@ -7,9 +7,9 @@ services:
     container_name: apex_postgres
     restart: unless-stopped
     environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: apex
+      POSTGRES_USER: ${POSTGRES_USER:-odoo}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-J35u5chr15t15l0rd}
+      POSTGRES_DB: ${POSTGRES_DB:-apex}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     ports:
@@ -76,9 +76,10 @@ services:
       redis:
         condition: service_healthy
     environment:
-      - DATABASE_URL=postgresql://postgres:postgres@postgres:5432/apex
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-odoo}:${POSTGRES_PASSWORD:-J35u5chr15t15l0rd}@postgres:5432/${POSTGRES_DB:-apex}
       - REDIS_URL=redis://redis:6379/0
       - ODOO_URL=http://odoo:8069
+      - ODOO_DB=${POSTGRES_DB:-apex}
       - SECRET_KEY=${SECRET_KEY:-your-secret-key-change-in-production}
       - DEBUG=${DEBUG:-true}
     volumes:
