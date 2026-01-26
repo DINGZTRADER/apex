@@ -9,7 +9,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.database import async_session, engine, Base
-from app.models import feature, tenant, user  # Import all models to ensure they are registered
+from app.models import tenant, user  # Import all models to ensure they are registered
 from app.core.security import hash_password
 
 logger = logging.getLogger(__name__)
