@@ -57,5 +57,20 @@ app.include_router(api_router, prefix="/api/v1")
 
 @app.get("/health")
 async def health_check() -> dict:
-    """Health check endpoint."""
-    return {"status": "healthy", "service": "apex-backend"}
+    """Health check endpoint with database verification."""
+    from app.core.database import async_session
+    from sqlalchemy import text
+    
+    db_status = "unknown"
+    try:
+        async with async_session() as session:
+            await session.execute(text("SELECT 1"))
+            db_status = "connected"
+    except Exception as e:
+        db_status = f"error: {str(e)}"
+        
+    return {
+        "status": "healthy" if db_status == "connected" else "degraded",
+        "service": "apex-backend",
+        "database": db_status
+    }
